@@ -1,0 +1,161 @@
+/* Quiet Ledger theme for Tailwind CSS 4 (web and Electron).
+   Import after Tailwind:  @import "tailwindcss";  @import "./quiet-ledger.css"; */
+
+/* Dark mode: add or remove the `dark` class on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The twelve colours. Nothing else is permitted (the Google G is an SVG). */
+:root {
+  --background: oklch(0.979 0.007 88.6);
+  --foreground: oklch(0.218 0.004 264.5);
+  --muted-foreground: oklch(0.503 0.010 91.6);
+  --border: oklch(0.907 0.014 88.7);
+  --primary: oklch(0.353 0.087 260.4);
+  --primary-foreground: oklch(0.979 0.007 88.6);
+}
+
+.dark {
+  --background: oklch(0.231 0.006 271.2);
+  --foreground: oklch(0.937 0.008 91.5);
+  --muted-foreground: oklch(0.709 0.009 91.5);
+  --border: oklch(0.333 0.009 268.4);
+  --primary: oklch(0.749 0.079 262.5);
+  --primary-foreground: oklch(0.204 0.013 264.2);
+}
+
+@theme inline {
+  /* Colours: the shadcn/ui names, so bg-background works in both modes. */
+  --color-*: initial;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--background);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--background);
+  --color-popover-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--primary);
+  /* shadcn/ui expects these. They alias existing tokens, so no new colours. */
+  --color-muted: var(--background);
+  --color-secondary: var(--background);
+  --color-secondary-foreground: var(--foreground);
+  --color-accent: var(--background);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--foreground);
+  --color-destructive-foreground: var(--background);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+}
+
+@theme {
+  /* Every radius is 4px. */
+  --radius-*: initial;
+  --radius-none: 0px;
+  --radius-xs: 4px;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-full: 9999px;
+
+  /* Completely flat: every shadow is none. */
+  --shadow-*: initial;
+  --shadow-2xs: none;
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  --shadow-2xl: none;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+
+  /* Inter only. Use the built-in `tabular-nums` for dates and numbers. */
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  /* Type scale */
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 32px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 600;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--font-weight: 500;
+  --text-label-lg: 15px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 500;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--font-weight: 400;
+  --text-label-sm: 13px;
+  --text-label-sm--line-height: 18px;
+  --text-label-sm--font-weight: 400;
+
+  /* Named spacing on the 8px grid (Tailwind's own scale still works). */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-input-x: 12px;
+  --spacing-md: 16px;
+  --spacing-page-mobile: 20px;
+  --spacing-page-auth-mobile: 24px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-sidebar: 208px;
+  --spacing-icon: 18px;
+  --spacing-drag: 32px;
+
+  /* Column widths: max-w-content, max-w-auth */
+  --container-content: 640px;
+  --container-auth: 320px;
+
+  /* Motion: brief and functional. Pair with motion-reduce:transition-none. */
+  --default-transition-duration: 120ms;
+  --default-transition-timing-function: ease-out;
+}
+
+/* Component heights */
+@utility h-input {
+  height: 44px;
+}
+
+@utility h-input-mobile {
+  height: 48px;
+}
+
+@utility h-row {
+  height: 52px;
+}
+
+@utility h-row-mobile {
+  height: 56px;
+}
+
+@utility min-h-row-settings {
+  min-height: 48px;
+}
+
+@utility stroke-line {
+  stroke-width: 1.5;
+}
+
+@layer base {
+
+  /* A bare `border` is a 1px hairline, and a bare `ring` is ink-blue. */
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    border-color: var(--border);
+    --tw-ring-color: var(--primary);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+}
